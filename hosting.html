@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moontech - Hosting</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    body {
+      background: url('https://files.catbox.moe/a4gw22.jpg') no-repeat center center fixed;
+      background-size: 300% 300%;
+      animation: gradient 15s ease infinite;
+      color: #fff;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 950px;
+      margin: 30px auto;
+      padding: 25px;
+      background-color: rgba(15, 23, 42, 0.85);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Animations Welcome */
+    @keyframes slideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes floatLogo {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+    
+    @keyframes shadowPulse {
+      0%, 100% {
+        opacity: 0.4;
+        transform: translateX(-50%) scale(1);
+      }
+      50% {
+        opacity: 0.2;
+        transform: translateX(-50%) scale(0.8);
+      }
+    }
+    
+    @keyframes rainbow {
+      0% {
+        background-position: 0% 50%;
+      }
+      100% {
+        background-position: 400% 50%;
+      }
+    }
+    
+    @keyframes shine {
+      0% {
+        left: -100%;
+      }
+      100% {
+        left: 100%;
+      }
+    }
+    
+    @keyframes float {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(250px, -250px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .welcome-title {
+        font-size: 28px;
+      }
+      .welcome-subtitle {
+        font-size: 18px;
+      }
+      .welcome-logo {
+        font-size: 60px;
+      }
+      .buy-btn {
+        padding: 15px 30px;
+        font-size: 18px;
+      }
+    }
+    
+    /* Welcome screen with enhanced animation and design */
+    .welcome-screen {
+      text-align: center;
+      animation: slideUp 1.2s ease-out;
+      padding: 50px 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 90vh;
+      background: linear-gradient(135deg, #1a2a3a00 0%, #0d1b2a00 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .welcome-logo {
+      font-size: 80px;
+      margin-bottom: 35px;
+      animation: floatLogo 3s ease-in-out infinite;
+      text-shadow: 0 0 15px rgba(255, 204, 0, 0.7);
+      position: relative;
+    }
+    
+    .welcome-logo::after {
+      content: '';
+      position: absolute;
+      width: 120px;
+      height: 20px;
+      background: radial-gradient(ellipse at center, rgba(255,204,0,0.4) 0%, rgba(255,204,0,0) 70%);
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      animation: shadowPulse 3s ease-in-out infinite;
+    }
+    
+    .welcome-title {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 25px;
+      background: linear-gradient(to right, #ffffff, #ffcc00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 1px;
+    }
+    
+    .welcome-subtitle {
+      font-size: 20px;
+      margin-bottom: 50px;
+      opacity: 0.9;
+      max-width: 600px;
+      line-height: 1.6;
+      position: relative;
+    }
+    
+    .welcome-subtitle::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #ffcc00;
+      margin: 25px auto 0;
+      border-radius: 2px;
+    }
+    
+    .buy-btn {
+      background: linear-gradient(to right, #ffcc00, #ff9500);
+      color: #333;
+      border: none;
+      padding: 18px 40px;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(255,204,0,0.3);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .buy-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 25px rgba(255,204,0,0.4);
+    }
+    
+    .buy-btn:active {
+      transform: translateY(2px);
+    }
+    
+    .buy-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: 0.5s;
+    }
+    
+    .buy-btn:hover::before {
+      left: 100%;
+      animation: shine 1.5s;
+    }
+    
+    .floating-elements {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+    
+    .floating-element {
+      position: absolute;
+      background: rgba(255,204,0,0.1);
+      border-radius: 50%;
+      animation: float 10s infinite linear;
+    }
+    
+    /* Payment form styles */
+    .payment-form {
+      display: none;
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    input, button, select {
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    button {
+      background: #ffcc00;
+      color: #333;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    
+    button:hover {
+      background: #ffd633;
+      transform: translateY(-2px);
+    }
+    
+    #info, #status {
+      background: rgba(255, 255, 255, 0);
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0);
+      color: #333;
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    .copy-btn {
+      background: #4CAF50;
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+      text-align: center;
+      transition: background 0.3s ease;
+    }
+    
+    .copy-btn:hover {
+      background: #45a049;
+    }
+    
+    .success { color: green; font-weight: bold; }
+    .expired { color: red; font-weight: bold; }
+    
+    .loading {
+      text-align: center;
+      margin: 20px 0;
+      color: white;
+    }
+    
+    .spinner {
+      border: 4px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top: 4px solid white;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+      margin: 10px auto;
+    }
+    
+    h2 {
+      text-align: center;
+    }
+    
+    .url-box {
+      word-break: break-word;
+      background: rgba(30, 41, 59, 0.8);
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin: 15px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #10b981;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+    
+    .qr-image {
+      display: block;
+      margin: 20px auto;
+      width: 280px;
+      height: 280px;
+      border: 3px solid rgba(245, 158, 11, 0.5);
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      padding: 8px;
+      background: #fff;
+    }
+    
+    /* Success message */
+    .success-message {
+      display: none;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      color: #333;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+    
+    .success-container {
+      padding: 0;
+    }
+    
+    .success-header {
+      background: linear-gradient(135deg, #4CAF50, #2E7D32);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .success-icon {
+      width: 70px;
+      height: 70px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      color: #4CAF50;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .success-icon svg {
+      width: 40px;
+      height: 40px;
+    }
+    
+    .success-header h2 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    
+    .subtitle {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 16px;
+    }
+    
+    .account-card {
+      background: #f9f9f9;
+      margin: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .account-header {
+      background: #f1f1f1;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .account-header svg {
+      width: 22px;
+      height: 22px;
+      margin-right: 10px;
+      color: #555;
+    }
+    
+    .account-header h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+    }
+    
+    .account-details {
+      padding: 15px 0;
+    }
+    
+    .detail-row {
+      display: flex;
+      padding: 12px 20px;
+      border-bottom: 1px solid #eee;
+      align-items: center;
+    }
+    
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+    
+    .detail-label {
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+      width: 140px;
+      color: #555;
+    }
+    
+    .detail-label svg {
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+      color: #666;
+    }
+    
+    .detail-value {
+      flex: 1;
+      font-family: monospace;
+      background: #e9f5ea;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #333;
+      word-break: break-all;
+    }
+    
+    .copy-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      margin: 15px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .copy-btn:hover {
+      background: #388E3C;
+    }
+    
+    .copy-btn svg {
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+    }
+    
+    .email-notice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 20px;
+      background: #e3f2fd;
+      margin: 20px;
+      border-radius: 8px;
+      color: #1565C0;
+    }
+    
+    .email-notice svg {
+      width: 22px;
+      height: 22px;
+      margin-right: 10px;
+    }
+    
+    .email-notice p {
+      margin: 0;
+      font-size: 15px;
+    }
+    
+    .terms-section {
+      margin: 20px;
+      background: #fff5e6;
+      border-radius: 8px;
+      padding: 15px 20px;
+    }
+    
+    .terms-section h4 {
+      display: flex;
+      align-items: center;
+      margin: 0 0 10px;
+      color: #E65100;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    
+    .terms-section h4 svg {
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+    }
+    
+    .terms-section ul {
+      margin: 10px 0 0;
+      padding-left: 30px;
+    }
+    
+    .terms-section li {
+      margin-bottom: 8px;
+      color: #555;
+      font-size: 14px;
+    }
+    
+    .return-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: calc(100% - 40px);
+      background: #f1f1f1;
+      color: #333;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin: 20px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .return-btn:hover {
+      background: #e0e0e0;
+    }
+    
+    .return-btn svg {
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+    }
+    
+    @media (max-width: 600px) {
+      .success-message {
+        margin: 0 10px;
+      }
+      
+      .detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .detail-label {
+        margin-bottom: 8px;
+      }
+      
+      .detail-value {
+        width: 100%;
+      }
+    }
+    
+    /* Rules section styles - completely redesigned */
+    .rules-section {
+      background: linear-gradient(145deg, #19233900, #0f172a);
+      border-radius: 10px;
+      padding: 20px 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .rules-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 15px;
+    }
+    
+    .rules-icon {
+      font-size: 24px;
+      margin-right: 15px;
+      color: #ffcc00;
+      background: rgba(255, 204, 0, 0.15);
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    
+    .rules-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+    
+    .rules-list {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .rules-list li {
+      position: relative;
+      padding: 12px 0 12px 35px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #e0e0e0;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    
+    .rules-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .rules-list li::before {
+      content: "•";
+      color: #ffcc00;
+      font-size: 22px;
+      position: absolute;
+      left: 10px;
+      top: 10px;
+    }
+    
+    .rules-note {
+      margin-top: 15px;
+      padding: 12px 15px;
+      background: rgba(255, 204, 0, 0.1);
+      border-radius: 8px;
+      font-size: 14px;
+      color: #ffcc00;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+    }
+    
+    .rules-note i {
+      margin-right: 10px;
+      font-size: 18px;
+    }
+    
+    .rules-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .rules-accept {
+      background: #ffcc00;
+      color: #1a2a3a;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+    
+    .rules-accept:hover {
+      background: #ffd633;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 204, 0, 0.3);
+    }
+    
+    .rules-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+    }
+    
+    .rules-content.open {
+      max-height: 500px;
+    }
+    
+    /* Responsive styles */
+    @media (max-width: 768px) {
+      .rules-title {
+        font-size: 20px;
+      }
+      
+      .rules-list li {
+        font-size: 15px;
+        padding: 10px 0 10px 30px;
+      }
+      
+      .rules-icon {
+        font-size: 20px;
+        width: 40px;
+        height: 40px;
+      }
+    }
+    
+    /* Optional badge for important rules */
+    .important-badge {
+      display: inline-block;
+      background: rgba(255, 87, 51, 0.9);
+      color: white;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-left: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+      
+      .welcome-title {
+        font-size: 24px;
+      }
+      
+      .welcome-subtitle {
+        font-size: 16px;
+      }
+    }
+    
+    /* Container produk dengan Flexbox */
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 30px;
+      justify-content: space-between;
+    }
+    
+    /* Kartu produk dengan animasi dan styling */
+    .product-card {
+      flex: 1 0 30%;
+      background: linear-gradient(145deg, #192339, #0f172a);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 25px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      transform: translateY(50px);
+      opacity: 0;
+      animation: slideUp 0.6s forwards;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Gradient strip di atas produk */
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #ff4d4d, #f59e0b, #10b981);
+      opacity: 0.7;
+    }
+    
+    /* Animasi produk muncul dari bawah */
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    /* Hover effects */
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+      background: linear-gradient(145deg, #1e293b, #131e32);
+    }
+    
+    /* Produk yang terpilih */
+    .product-card.selected {
+      border: 2px solid #f59e0b;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+      background: linear-gradient(145deg, #1f2937, #151e2d);
+    }
+    
+    /* Menambahkan tanda centang pada produk yang terpilih */
+    .product-card.selected::after {
+      content: '✓';
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 25px;
+      height: 25px;
+      background: #f59e0b;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #0f172a;
+      font-weight: bold;
+    }
+    
+    /* Nama produk */
+    .product-name {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    
+    /* Harga produk */
+    .product-price {
+      font-size: 28px;
+      font-weight: 800;
+      color: #f59e0b;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+      letter-spacing: -0.5px;
+    }
+    
+    /* Spesifikasi produk */
+    .product-specs {
+      font-size: 14px;
+      color: #9ca3af;
+    }
+    
+    .product-specs div {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .product-specs div::before {
+      content: '⚡';
+      margin-right: 8px;
+      color: #f59e0b;
+      font-size: 14px;
+    }
+    
+    .product-section {
+      display: none;
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    /* Responsif untuk layar kecil (max-width: 768px) */
+    @media (max-width: 768px) {
+      .products {
+        justify-content: center;
+      }
+    
+      .product-card {
+        flex: 1 0 45%;
+        margin-bottom: 20px;
+      }
+    }
+    
+    /* Responsif untuk layar sangat kecil (max-width: 480px) */
+    @media (max-width: 480px) {
+      .products {
+        justify-content: center;
+      }
+    
+      .product-card {
+        flex: 1 0 90%;
+      }
+    }
+    
+    /* Fix untuk memastikan footer tidak menumpuk dengan elemen lain */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .content {
+      flex: 1;
+    }
+    
+    /* Manual Payment Section */
+    .manual-payment-section {
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      margin-top: 30px;
+    }
+    
+    .manual-payment-section h3 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    
+    /* Upload Container */
+    .upload-container {
+      margin: 20px 0;
+    }
+    
+    .upload-area {
+      border: 2px dashed #7c3aed;
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      background-color: rgba(124, 58, 237, 0.05);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .upload-area:hover {
+      background-color: rgba(124, 58, 237, 0.1);
+    }
+    
+    .upload-area svg {
+      color: #7c3aed;
+      margin-bottom: 15px;
+    }
+    
+    .upload-area p {
+      margin-bottom: 15px;
+      color: #666;
+    }
+    
+    .upload-btn {
+      background-color: #7c3aed;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+      display: inline-block;
+    }
+    
+    .upload-btn:hover {
+      background-color: #6d28d9;
+    }
+    
+    /* Preview Area */
+    .preview-area {
+      margin-top: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .preview-area img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    .preview-actions {
+      display: flex;
+      justify-content: flex-end;
+      padding: 10px;
+      background-color: #f1f5f9;
+    }
+    
+    .preview-remove {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background-color: #ef4444;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background-color 0.3s ease;
+    }
+    
+    .preview-remove:hover {
+      background-color: #dc2626;
+    }
+    
+    /* Form Group */
+    .form-group {
+      margin-bottom: 15px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #333;
+    }
+    
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 15px;
+      border: 1px solid #d1d5db;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #7c3aed;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+    }
+    
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    
+    /* Submit Button */
+    .submit-proof-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: #10b981;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      transition: background-color 0.3s ease;
+    }
+    
+    .submit-proof-btn:hover {
+      background-color: #059669;
+    }
+    
+    /* Upload Status */
+    .upload-status {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    
+    .upload-status.success {
+      background-color: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    
+    .upload-status.error {
+      background-color: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+    
+    /* Toggle Container */
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    
+    .toggle-container input {
+      margin-right: 8px;
+      width: 18px;
+      height: 18px;
+    }
+    
+    .toggle-text {
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+    
+    /* Payment pending animation */
+    .payment-pending {
+      text-align: center;
+      padding: 30px 15px;
+    }
+    
+    .payment-pending svg {
+      margin-bottom: 20px;
+    }
+    
+    .payment-pending h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #10b981;
+    }
+    
+    .payment-pending p {
+      color: #4b5563;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    
+    .pending-note {
+      font-size: 0.9rem;
+      color: #6b7280;
+      font-style: italic;
+    }
+    
+    /* Spinner animation for the submit button */
+    .spinner {
+      animation: rotate 2s linear infinite;
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+    }
+    
+    .path {
+      stroke: white;
+      stroke-linecap: round;
+      animation: dash 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes rotate {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    @keyframes dash {
+      0% {
+        stroke-dasharray: 1, 150;
+        stroke-dashoffset: 0;
+      }
+      50% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -35;
+      }
+      100% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -124;
+      }
+    }
+    
+    /* Back button */
+    .back-btn {
+      background: rgba(255, 255, 255, 0.171);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.3s ease;
+      text-align: center;
+    }
+    
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0);
+    }
+    
+    /* Continue button */
+    #continueToPayment {
+      background: linear-gradient(to right, #0055ffd3, #0055ffd3);
+      color: #000000;
+      padding: 12px 25px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      display: block;
+      margin: 20px auto 0;
+    }
+    
+    #continueToPayment:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 10px rgba(144, 0, 255, 0.3);
+    }
+    
+    /*===== ( Button Konfirmasi Bayaran ) =====*/
+    #startButton {
+      background: linear-gradient(90deg, #1556c5, #1556c5);
+      box-shadow: 0 4px 15px rgba(154, 13, 220, 0.3);
+      color:#000000;
+    }
+    
+    /*===== ( Button Cancel Pembayaran ) ====*/
+    #cancelButton {
+      background: linear-gradient(90deg, #1556c5, #1556c5);
+      box-shadow: 0 4px 15px rgba(154, 13, 220, 0.3);
+      color:#000000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Rules Section - Dengan Animasi Slide -->
+    <div class="rules-section" id="rulesSection">
+      <div class="rules-header" onclick="toggleRules()">
+        <div class="rules-icon">📜</div>
+        <h2 class="rules-title">Peraturan Pterodactyl</h2>
+        <span id="rulesToggleIcon" style="margin-left: auto; font-size: 20px;">▼</span>
+      </div>
+    
+      <div id="rulesContent" class="rules-content">
+        <ul class="rules-list">
+          <li>Dilarang menggunakan panel untuk aktivitas yang melanggar hukum atau merugikan pihak lain.</li>
+          <li>Akun panel hanya boleh digunakan oleh pemilik terdaftar.</li>
+          <li>Dilarang menyalahgunakan resource server (misal: spam bot, mining, dll).</li>
+          <li>Jangan menghapus file sistem penting atau melakukan tindakan yang dapat merusak server.</li>
+          <li>Pastikan menggunakan password yang kuat dan menjaga kerahasiaannya.</li>
+          <li>Admin berhak menangguhkan akses jika ditemukan penyalahgunaan.</li>
+        </ul>
+    
+        <div class="rules-note">
+          ⚠️ Melanggar peraturan di atas dapat menyebabkan penangguhan akun tanpa pengembalian dana.
+        </div>
+    
+        <div class="rules-footer">
+          <button class="rules-accept" onclick="acceptRules()">Saya Setuju</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Welcome Screen untuk Dashboard Produk Panel Pterodactyl Biasa -->
+    <div class="welcome-screen" id="welcomeScreen">
+      <div class="floating-elements">
+        <div class="floating-element" style="width: 30px; height: 30px; top: 20%; left: 10%;"></div>
+        <div class="floating-element" style="width: 20px; height: 20px; top: 30%; left: 60%;"></div>
+        <div class="floating-element" style="width: 15px; height: 15px; top: 70%; left: 80%;"></div>
+        <div class="floating-element" style="width: 25px; height: 25px; top: 80%; left: 20%;"></div>
+        <div class="floating-element" style="width: 10px; height: 10px; top: 40%; left: 30%;"></div>
+      </div>
+    
+      <div class="welcome-logo">🖥️</div>
+      <h1 class="welcome-title">Panel Pterodactyl</h1>
+      <p class="welcome-subtitle">Akses panel untuk mengelola layanan server Anda dengan mudah, cepat, dan efisien. Mulai sekarang dan nikmati kenyamanan kontrol penuh.</p>
+      <button class="buy-btn" onclick="showProductSection()">LIHAT PRODUK</button>
+    </div>
+    
+    <!-- Product Selection Section (Initially Hidden) -->
+    <div class="product-section" id="productSection">
+      <div style="display: flex; justify-content: center; gap: 10px;">
+        <button class="back-btn" onclick="backToWelcome()">
+          <span>⬅️</span> Kembali
+        </button>
+        <button class="back-btn" onclick="window.location.href='/virtualprivateserver'">
+          <span>🛍</span> Vps Digital Ocean
+        </button>
+      </div>
+      
+      <h2>✨ Pilih Paket Panel ✨</h2>
+    
+      <div class="products">
+        <div class="product-card" onclick="selectProduct(this, 'basic', 1000)">
+          <div class="product-name">Panel Pterodactyl</div>
+          <div class="product-price">Rp 1.000</div>
+          <div class="product-specs">
+            <ul>
+              <li><span class="feature-emoji">⏱️</span> Akses Panel 1 Bulan</li>
+              <li><span class="feature-emoji">🛠️</span> Basic Support</li>
+              <li><span class="feature-emoji">💾</span> RAM: 1000 MB</li>
+              <li><span class="feature-emoji">📦</span> Disk: 1000 MB</li>
+              <li><span class="feature-emoji">⚙️</span> CPU: 30%</li>
+            </ul>
+          </div>
+        </div>
+      
+        <div class="product-card" onclick="selectProduct(this, 'premium', 2000)">
+          <div class="product-name">Panel Pterodactyl</div>
+          <div class="product-price">Rp 2.000</div>
+          <div class="product-specs">
+            <ul>
+              <li><span class="feature-emoji">⏱️</span> Akses Panel 1 Bulan</li>
+              <li><span class="feature-emoji">💾</span> RAM: 2000 MB</li>
+              <li><span class="feature-emoji">📦</span> Disk: 2000 MB</li>
+              <li><span class="feature-emoji">⚙️</span> CPU: 50%</li>
+            </ul>
+          </div>
+        </div>
+      
+        <div class="product-card" onclick="selectProduct(this, 'business', 3000)">
+          <div class="product-name">Panel Pterodactyl</div>
+          <div class="product-price">Rp 3.000</div>
+          <div class="product-specs">
+            <ul>
+              <li><span class="feature-emoji">⏱️</span> Akses Panel 1 Bulan</li>
+              <li><span class="feature-emoji">💾</span> RAM: 3000 MB</li>
+              <li><span class="feature-emoji">📦</span> Disk: 3000 MB</li>
+              <li><span class="feature-emoji">⚙️</span> CPU: 60%</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="products">
+        <div class="product-card" onclick="selectProduct(this, 'business', 4000)">
+          <div class="product-name">Panel Pterodactyl</div>
+          <div class="product-price">Rp 4.000</div>
+          <div class="product-specs">
+            <ul>
+              <li><span class="feature-emoji">⏱️</span> Akses Panel 1 Bulan</li>
+              <li><span class="feature-emoji">💾</span> RAM: 4000 MB</li>
+              <li><span class="feature-emoji">📦</span> Disk: 4000 MB</li>
+              <li><span class="feature-emoji">⚙️</span> CPU: 70%</li>
+            </ul>
+          </div>
+        </div>
+      
+        <div class="product-card" onclick="selectProduct(this, 'pakethost', 5000)">
+          <div class="product-name">Panel Pterodactyl</div>
+          <div class="product-price">Rp 5.000</div>
+          <div class="product-specs">
+            <ul>
+              <li><span class="feature-emoji">⏱️</span> Akses Panel 1 Bulan</li>
+              <li><span class="feature-emoji">💾</span> RAM: 5000 MB</li>
+              <li><span class="feature-emoji">📦</span> Disk: 5000 MB</li>
+              <li><span class="feature-emoji">⚙️</span> CPU: 80%</li>
+            </ul>
+          </div>
+        </div>
+      
+        <div class="product-card" onclick="selectProduct(this, 'pakethost1', 6000)">
+          <div class="product-name">Panel Pterodactyl</div>
+          <div class="product-price">Rp 6.000</div>
+          <div class="product-specs">
+            <ul>
+              <li><span class="feature-emoji">⏱️</span> Akses Panel 1 Bulan</li>
+              <li><span class="feature-emoji">💾</span> RAM: 6000 MB</li>
+              <li><span class="feature-emoji">📦</span> Disk: 6000 MB</li>
+              <li><span class="feature-emoji">⚙️</span> CPU: 100%</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    
+      <div class="products">
+        <div class="product-card" onclick="selectProduct(this, 'pakethost2', 7000)">
+          <div class="product-name">Panel Pterodactyl</div>
+          <div class="product-price">Rp 7.000</div>
+          <div class="product-specs">
+            <ul>
+              <li><span class="feature-emoji">⏱️</span> Akses Panel 1 Bulan</li>
+              <li><span class="feature-emoji">💾</span> RAM: 7000 MB</li>
+              <li><span class="feature-emoji">📦</span> Disk: 7000 MB</li>
+              <li><span class="feature-emoji">⚙️</span> CPU: 120%</li>
+            </ul>
+          </div>
+        </div>
+      
+        <div class="product-card" onclick="selectProduct(this, 'pakethost3', 8000)">
+          <div class="product-name">Panel Pterodactyl</div>
+          <div class="product-price">Rp 8.000</div>
+          <div class="product-specs">
+            <ul>
+              <li><span class="feature-emoji">⏱️</span> Akses Panel 1 Bulan</li>
+              <li><span class="feature-emoji">💾</span> RAM: 8000 MB</li>
+              <li><span class="feature-emoji">📦</span> Disk: 8000 MB</li>
+              <li><span class="feature-emoji">⚙️</span> CPU: 150%</li>
+            </ul>
+          </div>
+        </div>
+      
+        <div class="product-card" onclick="selectProduct(this, 'pakethost4', 9000)">
+          <div class="product-name">Panel Pterodactyl</div>
+          <div class="product-price">Rp 9.000</div>
+          <div class="product-specs">
+            <ul>
+              <li><span class="feature-emoji">⏱️</span> Akses Panel 1 Bulan</li>
+              <li><span class="feature-emoji">💾</span> RAM: 9000 MB</li>
+              <li><span class="feature-emoji">📦</span> Disk: 9000 MB</li>
+              <li><span class="feature-emoji">⚙️</span> CPU: 170%</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    
+      <div class="product-card" onclick="selectProduct(this, 'pakethost5', 10000)">
+        <div class="product-name">Panel Pterodactyl</div>
+        <div class="product-price">Rp 10.000</div>
+        <div class="product-specs">
+          <ul>
+            <li><span class="feature-emoji">⏱️</span> Akses Panel 1 Bulan</li>
+            <li><span class="feature-emoji">💾</span> RAM: Unlimited</li>
+            <li><span class="feature-emoji">📦</span> Disk: Unlimited</li>
+            <li><span class="feature-emoji">⚙️</span> CPU: Unlimited</li>
+          </ul>
+        </div>
+      </div>
+    
+      <button id="continueToPayment" onclick="showPaymentForm()" style="display:none;">
+        Lanjutkan ke Pembayaran ➡️
+      </button>
+    </div>
+    
+    <!-- Payment Form (Initially Hidden) -->
+    <div class="payment-form" id="paymentForm">
+      <button class="back-btn" onclick="backToProductSection()">← Kembali</button>
+      <h2>🛒 Checkout - QRIS Payment</h2>
+    
+      <div id="orderSummary">
+        <h3>Ringkasan Order</h3>
+        <p><strong>Paket:</strong> <span id="summaryPackage"></span></p>
+        <p><strong>Harga:</strong> Rp <span id="summaryPrice"></span></p>
+      </div>
+    
+      <label for="email">Email (untuk menerima akun):</label>
+      <input type="email" id="email" placeholder="email@example.com" required>
+      
+      <label for="payment-method">Metode Pembayaran:</label>
+      <select id="payment-method">
+        <option value="qris">QRIS (QR Code)</option>
+      </select>
+    
+      <!-- Tombol untuk memulai pembayaran -->
+      <button id="startButton" onclick="startPayment()">Konfirmasi Bayaran anda</button>
+    
+      <!-- Tombol Cancel -->
+      <button id="cancelButton" style="display:none" onclick="cancelPayment()">Cancel</button>
+    
+      <div id="loading" class="loading" style="display:none">
+        <div class="spinner"></div>
+        <p>Membuat pembayaran...</p>
+      </div>
+      
+      <div id="info" style="display: none; padding: 20px; background: linear-gradient(135deg, #1f2937, #111827); border-radius: 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); color: #f9fafb; font-family: 'Poppins', sans-serif; font-size: 14px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+          <strong>ID Pembayaran:</strong> <span id="idPembayaran"></span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+          <strong>Transaction ID:</strong> <span id="trxId"></span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+          <strong>Total Pembayaran:</strong> <span>Rp</span><span id="total"></span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+          <strong>Expired:</strong> <span id="expired"></span>
+        </div>
+      
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+          <strong>Note:</strong>  <span>Sebelum Kembali Silahkan Cancel Terlebih Dahulu Terimakasih</span>
+        </div> 
+    
+        <p><strong>QRIS Code:</strong></p>
+        <img id="qrImage" class="qr-image" src="" alt="QR Code">
+        <p><strong>URL Gambar QR Code:</strong></p>
+        <div class="url-box" id="qrImageUrl"></div>
+        <div class="copy-btn" onclick="copyQrUrl()">Salin URL Gambar QR</div>
+      </div>
+      
+      <div id="status" style="display: none; text-align: center; font-size: 16px; color: #f9fafb; margin-bottom: 15px;"></div>
+      <button id="startButton" onclick="checkStatusNow()" style="background: #1556c5; color: #000000; font-weight: bold; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; transition: background 0.3s;">
+        🔍 Cek Status Manual
+      </button>
+    </div>
+    
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+      <div class="success-container">
+        <div class="success-header">
+          <div class="success-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 12l2 2 4-4"></path>
+            </svg>
+          </div>
+          <h2>Pembayaran Berhasil!</h2>
+          <p class="subtitle">Akun Panel Pterodactyl Anda telah dibuat dan siap digunakan</p>
+        </div>
+    
+        <div class="account-card">
+          <div class="account-header">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M7 8h10"></path>
+              <path d="M7 12h10"></path>
+              <path d="M7 16h5"></path>
+            </svg>
+            <h3>Data Akun Admin Panel</h3>
+          </div>
+          
+          <div class="account-details">
+            <div class="detail-row">
+              <div class="detail-label">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Username:</span>
+              </div>
+              <div class="detail-value" id="accountUsername"></div>
+            </div>
+            
+            <div class="detail-row">
+              <div class="detail-label">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Password:</span>
+              </div>
+              <div class="detail-value" id="accountPassword"></div>
+            </div>
+            
+            <div class="detail-row">
+              <div class="detail-label">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                <span>Panel URL:</span>
+              </div>
+              <div class="detail-value" id="panelUrl"></div>
+            </div>
+          </div>
+          
+          <button class="copy-btn" onclick="copyAccountInfo()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Salin Info Akun</span>
+          </button>
+        </div>
+    
+        <div class="email-notice">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <p>Informasi akun telah dikirim ke email Anda</p>
+        </div>
+    
+        <!-- Add the upload proof of transfer section here -->
+        <div class="manual-payment-section" style="margin-top: 30px; margin-bottom: 30px;">
+          <h3>Upload Bukti Transfer</h3>
+          <p>Silakan upload bukti transfer pembayaran Anda di bawah ini:</p>
+          
+          <div class="upload-container">
+            <div class="upload-area" id="uploadArea">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <p>Tarik dan letakkan foto bukti pembayaran atau</p>
+              <label for="proofUpload" class="upload-btn">Pilih File</label>
+              <input type="file" id="proofUpload" accept="image/*" style="display:none;" onchange="handleFileSelect(event)">
+            </div>
+            <div id="previewArea" class="preview-area" style="display:none;">
+              <img id="previewImage" src="" alt="Preview bukti pembayaran">
+              <div class="preview-actions">
+                <button class="preview-remove" onclick="removePreview()">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                  Hapus
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="senderName">Nama Pengirim:</label>
+            <input type="text" id="senderName" placeholder="Masukkan nama pengirim">
+          </div>
+          
+          <div class="form-group">
+            <label for="senderBank">Bank/Metode Pembayaran:</label>
+            <input type="text" id="senderBank" placeholder="Contoh: BCA, DANA, OVO, dll">
+          </div>
+          
+          <div class="form-group">
+            <label for="transferNotes">Catatan Tambahan (opsional):</label>
+            <textarea id="transferNotes" placeholder="Tambahkan keterangan jika ada..."></textarea>
+          </div>
+          
+          <button id="submitProofBtn" onclick="submitPaymentProof()" class="submit-proof-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            Kirim Bukti Pembayaran
+          </button>
+          
+          <div id="uploadStatus" class="upload-status" style="display:none;"></div>
+        </div>
+    
+        <div class="terms-section">
+          <h4>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            Syarat & Ketentuan:
+          </h4>
+          <ul>
+            <li>Expired sesuai paket yang dipilih</li>
+            <li>Simpan data ini sebaik mungkin</li>
+            <li>Jangan asal hapus server!</li>
+            <li>Ketahuan maling sc, auto delete akun no reff!</li>
+          </ul>
+        </div>
+    
+        <button onclick="backToWelcome()" class="return-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Kembali ke Menu Utama
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    //~~~~~~~~~~~~~~~~~~~~~ { Settings } ~~~~~~~~~~~~~~~~~~~~~~//
+    const settings = {
+      apiSimpel: 'new2025',
+      ptla_api: 'ptla_KHCJGIkI5TR8Q48xtF0w1wdCu2bCCQgDSNXobCkiLGf',
+      domain: 'https://darmastore.putzz.my.id',
+      domainkey: 'https://darmastore.putzz.my.id',
+      MERCHANT_ID: 'OK1960552',
+      KEYORKUT: '513251117364410601960552OKCT170A13AFB2B1060347DDC646A937C63C',
+      SIMPELZ_API: 'https://simpelz.fahriofficial.my.id/api/orkut',
+      QR_CODE_URL: '00020101021126670016COM.NOBUBANK.WWW01189360050300000879140214457150968685130303UMI51440014ID.CO.QRIS.WWW0215ID20253689561030303UMI5204541153033605802ID5920TOKO PUTRA OK19605526011PURBALINGGA61055331162070703A016304BF40',
+      EXPIRATION_TIME: 600000,
+      PAYMENT_API_URL: 'https://simpelz.fahriofficial.my.id/api/orkut/createpayment'
+    };
+    //~~~~~~~~~~~~~~~~~~~~~ { Settings } ~~~~~~~~~~~~~~~~~~~~~~//
+
+    //~~~~~~~~~~~~~~~~~~~~~ { Database } ~~~~~~~~~~~~~~~~~~~~~~//
+    // Debug mode
+    const DEBUG_MODE = false;
+    let currentQrUrl = '';
+    let polling = null;
+    let startTime = 0;
+    let selectedProduct = null;
+    let selectedPrice = 0;
+
+    // Debug log function
+    function debugLog(message) {
+      if (DEBUG_MODE) {
+        console.log('[DEBUG] ' + message);
+        const debugInfo = document.getElementById('debugInfo');
+        if (debugInfo) {
+          const timestamp = new Date().toLocaleTimeString();
+          debugInfo.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+          debugInfo.scrollTop = debugInfo.scrollHeight;
+        }
+      }
+    }
+
+    // Show debug panel in debug mode
+    if (DEBUG_MODE) {
+      document.getElementById('debugPanel').style.display = 'block';
+    }
+
+    // Logout function
+    function logout() {
+      debugLog("Logging out");
+      sessionStorage.removeItem("loggedIn");
+      window.location.href = '/';
+    }
+
+    // Show product selection, hide welcome screen
+    function showProductSection() {
+      debugLog("Showing product section");
+      document.getElementById("welcomeScreen").style.display = "none";
+      document.getElementById("productSection").style.display = "block";
+      document.getElementById("paymentForm").style.display = "none";
+      document.getElementById("successMessage").style.display = "none";
+    }
+
+    function backToWelcome() {
+      debugLog("Going back to welcome screen");
+      document.getElementById("welcomeScreen").style.display = "flex";
+      document.getElementById("productSection").style.display = "none";
+      document.getElementById("paymentForm").style.display = "none";
+      document.getElementById("successMessage").style.display = "none";
+      
+      const successDataStr = sessionStorage.getItem('successData');
+      if (successDataStr) {
+        const successData = JSON.parse(successDataStr);
+        successData.showSuccessMessage = false;
+        sessionStorage.setItem('successData', JSON.stringify(successData));
+      }
+      
+      history.pushState({}, '', window.location.pathname);
+    }
+
+    // Go back to product selection
+    function backToProductSection() {
+      debugLog("Going back to product selection");
+      document.getElementById("productSection").style.display = "block";
+      document.getElementById("paymentForm").style.display = "none";
+    }
+
+    // Select a product
+    function selectProduct(element, product, price) {
+      debugLog(`Selecting product: ${product}, price: ${price}`);
+      const products = document.querySelectorAll('.product-card');
+      products.forEach(prod => prod.classList.remove('selected'));
+
+      element.classList.add('selected');
+
+      selectedProduct = product;
+      selectedPrice = price;
+
+      document.getElementById('continueToPayment').style.display = 'block';
+    }
+
+    // Show payment form
+    function showPaymentForm() {
+      if (!selectedProduct) {
+        alert("Silakan pilih paket terlebih dahulu.");
+        return;
+      }
+
+      debugLog(`Showing payment form for ${selectedProduct} at Rp${selectedPrice}`);
+
+      document.getElementById('summaryPackage').innerText = selectedProduct.charAt(0).toUpperCase() + selectedProduct.slice(1);
+      document.getElementById('summaryPrice').innerText = selectedPrice;
+
+      document.getElementById("productSection").style.display = "none";
+      document.getElementById("paymentForm").style.display = "block";
+    }
+
+    // Generate random numbers
+    function generateRandom(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // Format amount
+    function formatAmount(amount) {
+      return amount.toFixed(0);
+    }
+
+    // Inject amount to QR string
+    function injectAmountToQrString(qrString, newAmount) {
+      const amountStr = formatAmount(newAmount);
+      return qrString.replace(/(5204)(\d+)/, (match, tag, oldAmount) => tag + amountStr);
+    }
+
+    // Copy QR URL
+    function copyQrUrl() {
+      if (currentQrUrl) {
+        navigator.clipboard.writeText(currentQrUrl)
+          .then(() => {
+            alert("URL gambar QR berhasil disalin!");
+            debugLog("QR URL copied to clipboard");
+          })
+          .catch(err => {
+            alert("Gagal salin URL: " + err);
+            debugLog("Error copying QR URL: " + err);
+          });
+      }
+    }
+
+    // Copy account info
+    function copyAccountInfo() {
+      const username = document.getElementById('accountUsername').innerText;
+      const password = document.getElementById('accountPassword').innerText;
+      const url = document.getElementById('panelUrl').innerText;
+
+      const text = `Username: ${username}\nPassword: ${password}\nPanel URL: ${url}`;
+      saveSuccessDataToSession(
+        username,
+        password,
+        url
+      );
+      navigator.clipboard.writeText(text)
+        .then(() => {
+          alert("Informasi akun berhasil disalin!");
+          debugLog("Account info copied to clipboard");
+        })
+        .catch(err => {
+          alert("Gagal salin informasi: " + err);
+          debugLog("Error copying account info: " + err);
+        });
+    }
+
+    async function createPterodactylAccount(email, product) {
+      const url = 'https://simpelz.fahriofficial.my.id/api/pterodactyl/create-user-and-server';
+      const domain = 'https://darmastore.putzz.my.id';
+      const apikey = 'ptla_KHCJGIkI5TR8Q48xtF0w1wdCu2bCCQgDSNXobCkiLGf';
+
+      const username = email.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, '');
+      const firstName = username.charAt(0).toUpperCase() + username.slice(1);
+      const lastName = "Test";
+
+      let memory = 1024, diskSize = 1024, cpuCores = 30;
+      if (product === 'premium') {
+        memory = 2048;
+        diskSize = 2048;
+        cpuCores = 50;
+      } else if (product === 'business') {
+        memory = 4120;
+        diskSize = 4120;
+        cpuCores = 70;
+      } else if (product === 'paketmod') {  
+        memory = 3024;
+        diskSize = 3024;
+        cpuCores = 60;
+      } else if (product === 'pakethost') {
+        memory = 5024;
+        diskSize = 5024;
+        cpuCores = 80;
+      } else if (product === 'pakethost1') {
+        memory = 6024;
+        diskSize = 6024;
+        cpuCores = 100;
+      } else if (product === 'pakethost2') {
+        memory = 7024;
+        diskSize = 7024;
+        cpuCores = 120;
+      } else if (product === 'pakethost3') {
+        memory = 8024;
+        diskSize = 8024;
+        cpuCores = 150;
+      } else if (product === 'pakethost4') {
+        memory = 9024;
+        diskSize = 9024;
+        cpuCores = 170;
+      } else if (product === 'pakethost5') {
+        memory = 0;
+        diskSize = 0;
+        cpuCores = 0;
+      }
+
+      const password = username + Math.random().toString(36).substring(2, 8);
+
+      try {
+        const params = new URLSearchParams({
+          domain: domain,
+          apikey: apikey,
+          email: email,
+          username: username,
+          first_name: firstName,
+          last_name: lastName,
+          memory: memory,
+          disk: diskSize,
+          cpu: cpuCores,
+          locV2: 1,
+          password: password
+        });
+
+        const requestUrl = `${url}?${params.toString()}`;
+        console.log("Sending request to create Pterodactyl account:", requestUrl);
+
+        const response = await fetch(requestUrl, {
+          method: 'GET',
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`API returned error status ${response.status}: ${errorText}`);
+        }
+
+        const data = await response.json();
+        console.log("Pterodactyl API response:", data);
+
+        if (!data.success) {
+          throw new Error("API returned success: false - " + (data.message || "Unknown error"));
+        }
+
+        if (!data.user) {
+          throw new Error("API response missing user data");
+        }
+
+        return {
+          success: true,
+          account: {
+            id: data.user.id,
+            uuid: data.user.uuid || "unknown",
+            username: data.user.username || username,
+            password: password,
+            panelUrl: domain,
+            server: data.server ? {
+              id: data.server.id,
+              uuid: data.server.uuid,
+              identifier: data.server.identifier,
+              name: data.server.name,
+              status: data.server.status
+            } : null
+          }
+        };
+      } catch (error) {
+        console.error("Failed to create account:", error);
+        return {
+          success: false,
+          error: error.message || "Unknown error",
+          account: null
+        };
+      }
+    }
+
+    // Kode QR default
+    const kodeQrDefault = settings.QR_CODE_URL;
+    
+    let paymentSession = {
+      active: false,
+      email: '',
+      product: '',
+      price: 0,
+      transactionId: '',
+      amount: 0,
+      qrImageUrl: '',
+      idPembayaran: ''
+    };
+
+    // Modified startPayment function to save session data
+    async function startPayment() {
+      const email = document.getElementById("email").value;
+      debugLog(`Starting payment process for ${selectedProduct}, amount: ${selectedPrice}, email: ${email}`);
+
+      if (!email) {
+        alert("Masukkan email Anda.");
+        return;
+      }
+
+      if (!selectedProduct || !selectedPrice) {
+        alert("Terjadi kesalahan. Silakan pilih paket kembali.");
+        return;
+      }
+
+      document.getElementById("loading").style.display = "block";
+      document.getElementById("info").style.display = "none";
+      document.getElementById("status").style.display = "none";
+
+      const idPembayaran = generateRandom(1000000000, 9999999999);
+      debugLog(`Generated payment ID: ${idPembayaran}`);
+
+      try {
+        const minFee = 100;
+        const maxFee = 500;
+        const randomFee = Math.floor(Math.random() * (maxFee - minFee + 1)) + minFee;
+        const totalAmount = Number(selectedPrice) + randomFee;
+        
+        debugLog(`Base price: ${selectedPrice}, Random fee: ${randomFee}, Total amount: ${totalAmount}`);
+        
+        const qrFinal = injectAmountToQrString(kodeQrDefault, totalAmount);
+        const encodedQR = encodeURIComponent(qrFinal);
+        const apiKey = settings.apiSimpel;
+        const createUrl = `https://simpelz.fahriofficial.my.id/api/orkut/createpayment?apikey=${apiKey}&amount=${totalAmount}&codeqr=${kodeQrDefault}`;
+
+        debugLog(`Calling API: ${createUrl}`);
+        
+        let data;
+        if (DEBUG_MODE) {
+          debugLog("DEBUG MODE: Simulating API response");
+          data = {
+            status: true,
+            result: {
+              transactionId: "TX" + Date.now(),
+              amount: totalAmount,
+              qrImageUrl: "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodedQR
+            }
+          };
+        } else {
+          const res = await fetch(createUrl);
+          data = await res.json();
+        }
+
+        debugLog("API Response: " + JSON.stringify(data));
+
+        document.getElementById("loading").style.display = "none";
+
+        if (data.status) {
+          paymentSession = {
+            active: true,
+            email: email,
+            product: selectedProduct,
+            price: selectedPrice,
+            transactionId: data.result.transactionId,
+            amount: data.result.amount,
+            qrImageUrl: data.result.qrImageUrl,
+            idPembayaran: idPembayaran,
+            startTime: Date.now()
+          };
+          
+          sessionStorage.setItem('paymentSession', JSON.stringify(paymentSession));
+          
+          history.pushState({paymentId: idPembayaran}, '', `?payment=${idPembayaran}`);
+          
+          currentQrUrl = data.result.qrImageUrl;
+          document.getElementById("info").style.display = "block";
+          document.getElementById("status").style.display = "block";
+          document.getElementById("idPembayaran").innerText = idPembayaran;
+          document.getElementById("trxId").innerText = data.result.transactionId;
+          document.getElementById("total").innerText = data.result.amount;
+          document.getElementById("expired").innerText = "10 Menit dari sekarang";
+          document.getElementById("qrImageUrl").innerText = data.result.qrImageUrl;
+          document.getElementById("qrImage").src = data.result.qrImageUrl;
+          
+          document.getElementById("startButton").style.display = "none";
+          document.getElementById("cancelButton").style.display = "block";
+          startTime = Date.now();
+          startPolling(data.result.amount, data.result.transactionId, email);
+        } else {
+          alert("Gagal membuat pembayaran: " + (data.message || "Unknown error"));
+          debugLog("Payment creation failed: " + (data.message || "Unknown error"));
+        }
+      } catch (error) {
+        document.getElementById("loading").style.display = "none";
+        console.error("Error saat membuat pembayaran:", error);
+        debugLog("Payment creation error: " + error);
+        alert("Terjadi kesalahan saat membuat pembayaran.");
+      }
+    }
+
+    // Updated startPolling function to handle account creation failure better
+    function startPolling(targetAmount, transactionId, email) {
+      debugLog(`Starting payment status polling for amount: ${targetAmount}, txID: ${transactionId}`);
+      const apiKey = settings.apiSimpel;
+      const keyorkut = settings.KEYORKUT;
+      const merchant = settings.MERCHANT_ID;
+      const statusDiv = document.getElementById("status");
+
+      statusDiv.innerText = "⏳ Menunggu pembayaran...";
+      statusDiv.className = "";
+      statusDiv.style.display = "block";
+
+      if (polling) {
+        clearInterval(polling);
+        debugLog("Cleared previous polling interval");
+      }
+
+      polling = setInterval(async () => {
+        const elapsed = Date.now() - startTime;
+        debugLog(`Polling payment status, elapsed time: ${Math.floor(elapsed / 1000)}s`);
+
+        if (elapsed > 600000) {
+          clearInterval(polling);
+          statusDiv.innerText = "⚠️ QRIS Expired!";
+          statusDiv.className = "expired";
+          debugLog("Payment expired after 10 minutes");
+          return;
+        }
+        
+        try {
+          let data;
+          if (DEBUG_MODE) {
+            if (elapsed > 10000) {
+              data = {
+                type: "CR",
+                amount: targetAmount
+              };
+              debugLog("DEBUG MODE: Simulating successful payment");
+            } else {
+              data = { type: "WAITING" };
+              debugLog("DEBUG MODE: Simulating waiting for payment");
+            }
+          } else {
+            const res = await fetch(`https://simpelz.fahriofficial.my.id/api/orkut/cekstatus?apikey=${apiKey}&merchant=${merchant}&keyorkut=${keyorkut}`);
+            data = await res.json();
+          }
+
+          debugLog("Status polling result: " + JSON.stringify(data));
+
+          if (data && data.type === "CR" && Math.abs(Number(data.amount) - Number(targetAmount)) < 0.01) {
+            clearInterval(polling);
+            statusDiv.innerText = "✅ Pembayaran Berhasil!";
+            statusDiv.className = "success";
+            debugLog("Payment successful!");
+            
+            statusDiv.innerText = "⏳ Pembayaran Berhasil! Membuat akun...";
+            const accountResult = await createPterodactylAccount(email, selectedProduct);
+            
+            if (accountResult.success && accountResult.account) {
+              debugLog(`Account created successfully: ${JSON.stringify(accountResult.account)}`);
+
+              setTimeout(() => {
+                document.getElementById("paymentForm").style.display = "none";
+                document.getElementById("successMessage").style.display = "block";
+
+                document.getElementById("accountUsername").innerText = accountResult.account.username;
+                document.getElementById("accountPassword").innerText = accountResult.account.password;
+                document.getElementById("panelUrl").innerText = accountResult.account.panelUrl;
+                
+                saveSuccessDataToSession(
+                  accountResult.account.username,
+                  accountResult.account.password,
+                  accountResult.account.panelUrl
+                );
+                
+                statusDiv.innerText = "✅ Akun berhasil dibuat!";
+              }, 1500);
+            } else {
+              debugLog("Failed to create account: " + (accountResult.error || "Unknown error"));
+              statusDiv.innerText = "⚠️ Pembayaran berhasil, tapi gagal membuat akun";
+              alert("Pembayaran diterima tetapi gagal membuat akun: " + (accountResult.error || "Silakan hubungi admin."));
+            }
+          }
+        } catch (err) {
+          debugLog("Polling error: " + err);
+        }
+      }, 3000);
+    }
+
+    // Also update the checkStatusNow function to use similar error handling logic
+    async function checkStatusNow() {
+      debugLog("Manual status check initiated");
+      const apiKey = settings.apiSimpel;
+      const keyorkut = settings.KEYORKUT;
+      const merchant = settings.MERCHANT_ID;
+      const statusDiv = document.getElementById("status");
+      const transactionId = document.getElementById("trxId").innerText;
+      const email = document.getElementById("email").value;
+      const targetAmount = Number(document.getElementById("total").innerText);
+
+      statusDiv.innerText = "🔄 Mengecek status sekarang...";
+      statusDiv.className = "";
+
+      try {
+        let data;
+        if (DEBUG_MODE) {
+          const shouldSucceed = Math.random() > 0.5;
+          if (shouldSucceed) {
+            data = {
+              type: "CR",
+              amount: targetAmount
+            };
+          } else {
+            data = { type: "WAITING" };
+            debugLog("DEBUG MODE: Simulating payment not found on manual check");
+          }
+        } else {
+          const res = await fetch(`https://simpelz.fahriofficial.my.id/api/orkut/cekstatus?apikey=${apiKey}&merchant=${merchant}&keyorkut=${keyorkut}`);
+          data = await res.json();
+        }
+
+        debugLog("Manual check result: " + JSON.stringify(data));
+
+        if (data && data.type === "CR" && Math.abs(Number(data.amount) - targetAmount) < 0.01) {
+          clearInterval(polling);
+          statusDiv.innerText = "✅ Pembayaran Berhasil (Cek Manual)!";
+          statusDiv.className = "success";
+          debugLog("Manual check confirmed successful payment");
+
+          statusDiv.innerText = "⏳ Pembayaran Berhasil! Membuat akun...";
+          const accountResult = await createPterodactylAccount(email, selectedProduct);
+
+          if (accountResult.success && accountResult.account) {
+            debugLog(`Account created successfully: ${JSON.stringify(accountResult.account)}`);
+
+            setTimeout(() => {
+              document.getElementById("paymentForm").style.display = "none";
+              document.getElementById("successMessage").style.display = "block";
+
+              document.getElementById("accountUsername").innerText = accountResult.account.username;
+              document.getElementById("accountPassword").innerText = accountResult.account.password;
+              document.getElementById("panelUrl").innerText = accountResult.account.panelUrl;
+              
+              saveSuccessDataToSession(
+                accountResult.account.username,
+                accountResult.account.password,
+                accountResult.account.panelUrl
+              );
+              
+              statusDiv.innerText = "✅ Akun berhasil dibuat!";
+            }, 1500);
+          } else {
+            debugLog("Failed to create account: " + (accountResult.error || "Unknown error"));
+            statusDiv.innerText = "⚠️ Pembayaran berhasil, tapi gagal membuat akun";
+            alert("Pembayaran diterima tetapi gagal membuat akun: " + (accountResult.error || "Silakan hubungi admin."));
+          }
+        } else {
+          statusDiv.innerText = "❌ Belum ada pembayaran terdeteksi.";
+          debugLog("No payment detected on manual check");
+        }
+      } catch (err) {
+        debugLog("Manual check error: " + err);
+        statusDiv.innerText = "❌ Error saat cek status manual.";
+      }
+    }
+
+    //~~~ Func Buka / Tutup 
+    function toggleRules() {
+      const content = document.getElementById("rulesContent");
+      const icon = document.getElementById("rulesToggleIcon");
+      content.classList.toggle("open");
+      icon.innerText = content.classList.contains("open") ? "▲" : "▼";
+    }
+
+    function acceptRules() {
+      document.getElementById("rulesSection").style.display = "none";
+    }
+
+    // Fixed file to buffer conversion
+    function fileToBuffer(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsArrayBuffer(file);
+        reader.onload = () => {
+          const blob = new Blob([reader.result], {type: file.type});
+          resolve(blob);
+        };
+        reader.onerror = error => reject(error);
+      });
+    }
+
+    // Convert file to base64
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = error => reject(error);
+      });
+    }
+
+    // Improved API upload function with better error handling
+    const api = async (buffer) => {
+      try {
+        if (!(buffer instanceof Blob) && !(buffer instanceof File)) {
+          throw new Error('Invalid upload content: Buffer must be Blob or File');
+        }
+        
+        const formData = new FormData();
+        const fileToUpload = new File([buffer], 'payment-proof.png', {
+          type: buffer.type || 'image/png'
+        });
+        
+        formData.append('file', fileToUpload);
+        
+        console.log('Uploading file:', fileToUpload.name, 'Size:', fileToUpload.size, 'Type:', fileToUpload.type);
+        
+        const response = await fetch('https://i.supa.codes/api/upload', {
+          method: 'POST',
+          body: formData
+        });
+        
+        if (!response.ok) {
+          const errorText = await response.text();
+          console.error('API Response Error:', response.status, errorText);
+          throw new Error(`API Error (${response.status}): ${errorText}`);
+        }
+        
+        const data = await response.json();
+        console.log('Upload response:', data);
+        
+        if (data && data.link) {
+          return data.link;
+        }
+        throw new Error('No valid image URL in API response');
+      } catch (error) {
+        console.error('Upload error:', error);
+        throw error;
+      }
+    };
+
+    // Function to submit payment proof and send Telegram notification
+    async function submitPaymentProof() {
+      const fileInput = document.getElementById('proofUpload');
+      const senderName = document.getElementById('senderName').value;
+      const senderBank = document.getElementById('senderBank').value;
+      const transferNotes = document.getElementById('transferNotes').value;
+      
+      let packageName = "Package";
+      let price = "Price";
+      
+      const summaryPackage = document.getElementById('summaryPackage');
+      if (summaryPackage) packageName = summaryPackage.textContent;
+      
+      const summaryPrice = document.getElementById('summaryPrice');
+      if (summaryPrice) price = summaryPrice.textContent;
+      
+      if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+        showUploadStatus('Silakan upload bukti pembayaran terlebih dahulu', 'error');
+        return;
+      }
+      
+      if (!senderName.trim()) {
+        showUploadStatus('Nama pengirim tidak boleh kosong', 'error');
+        return;
+      }
+      
+      if (!senderBank.trim()) {
+        showUploadStatus('Bank/Metode pembayaran tidak boleh kosong', 'error');
+        return;
+      }
+      
+      const submitBtn = document.getElementById('submitProofBtn');
+      if (!submitBtn) {
+        showUploadStatus('Error: Button not found', 'error');
+        return;
+      }
+      
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<svg class="spinner" viewBox="0 0 50 50"><circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle></svg> Mengirim...';
+      submitBtn.disabled = true;
+      
+      try {
+        console.log('Starting payment proof submission process');
+        
+        const imageFile = fileInput.files[0];
+        console.log('File selected:', imageFile.name, 'Size:', imageFile.size, 'Type:', imageFile.type);
+        
+        if (imageFile.size > 5 * 1024 * 1024) {
+          showUploadStatus('Ukuran file terlalu besar! Maksimal 5MB', 'error');
+          submitBtn.innerHTML = originalBtnText;
+          submitBtn.disabled = false;
+          return;
+        }
+        
+        const imageBuffer = await fileToBuffer(imageFile);
+        console.log('File converted to buffer successfully');
+        
+        console.log('Starting upload to SupaCodes...');
+        const imageUrl = await uploadToSupaCodes(imageBuffer);
+        console.log('Upload successful, URL:', imageUrl);
+        
+        const imageBase64 = await fileToBase64(imageFile);
+        
+        const paymentId = 'PAY-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+        
+        const paymentData = {
+          id: paymentId,
+          packageName: packageName,
+          price: price,
+          senderName: senderName,
+          senderBank: senderBank,
+          transferNotes: transferNotes,
+          timestamp: new Date().toLocaleString('id-ID'),
+          imageUrl: imageUrl,
+          imageBase64: imageBase64
+        };
+
+        const storageData = {...paymentData};
+        delete storageData.imageBase64;
+        savePaymentToLocalStorage(storageData);
+        
+        console.log('Sending telegram notification...');
+        await sendTelegramNotification(paymentData);
+        
+        showUploadStatus('Bukti pembayaran berhasil dikirim! Tim kami akan segera memproses pembayaran Anda.', 'success');
+        
+        submitBtn.innerHTML = originalBtnText;
+        submitBtn.disabled = false;
+        
+        const manualPayment = document.querySelector('.manual-payment-section');
+        if (manualPayment) {
+          manualPayment.innerHTML = `
+            <div class="payment-pending">
+              <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <h3>Bukti Pembayaran Terkirim!</h3>
+              <p>Tim kami akan segera memproses pembayaran Anda segera setelah pembayaran diverifikasi.</p>
+              <p class="pending-note">Biasanya proses verifikasi membutuhkan waktu 10-30 menit pada jam kerja (08.00 - 21.00 WIB).</p>
+              <p class="image-url"><a href="${imageUrl}" target="_blank">Lihat bukti pembayaran</a></p>
+            </div>
+          `;
+        }
+        
+      } catch (error) {
+        console.error('Error submitting payment:', error);
+        showUploadStatus('Terjadi kesalahan saat upload gambar: ' + error.message, 'error');
+        submitBtn.innerHTML = originalBtnText;
+        submitBtn.disabled = false;
+      }
+    }
+
+    // Helper function for uploading to SupaCodes - with better error handling
+    async function uploadToSupaCodes(buffer) {
+      try {
+        const imageUrl = await api(buffer);
+        if (!imageUrl || typeof imageUrl !== 'string' || !imageUrl.startsWith('http')) {
+          throw new Error('Invalid URL response from upload API');
+        }
+        return imageUrl;
+      } catch (error) {
+        console.error('Upload to SupaCodes failed:', error.message);
+        throw error;
+      }
+    }
+
+    // Function to store payment in localStorage (for demonstration)
+    function savePaymentToLocalStorage(paymentData) {
+      try {
+        const existingPayments = JSON.parse(localStorage.getItem('pendingPayments')) || [];
+        existingPayments.push(paymentData);
+        localStorage.setItem('pendingPayments', JSON.stringify(existingPayments));
+        console.log('Payment data saved to localStorage');
+      } catch (error) {
+        console.error('Error saving to localStorage:', error);
+      }
+    }
+
+    // Define TELEGRAM_CONFIG
+    const TELEGRAM_CONFIG = {
+      botToken: "7309787389:AAFumWul9fPbhV1n3DwRgc6hy0iBvX2VwCM",
+      chatId: "7320305486"
+    };
+
+    // Improved function to send notification to Telegram bot
+    async function sendTelegramNotification(paymentData) {
+      try {
+        const message = `
+    🔔 *NOTIFIKASI PEMBAYARAN BARU!*
+
+    🆔 *ID Pembayaran:* ${paymentData.id}
+    📦 *Paket:* ${paymentData.packageName}
+    💰 *Harga:* ${paymentData.price}
+
+    💳 *Informasi Pembayaran:*
+    👤 Pengirim: ${paymentData.senderName}
+    🏦 Bank/Metode: ${paymentData.senderBank}
+    ${paymentData.transferNotes ? `📝 Catatan: ${paymentData.transferNotes}` : ''}
+
+    🖼️ *Bukti Pembayaran:* ${paymentData.imageUrl}
+
+    ⏰ *Waktu:* ${paymentData.timestamp}
+    `;
+
+        const photoUrl = 'https://api.telegram.org/bot' + TELEGRAM_CONFIG.botToken + '/sendPhoto';
+        
+        const payload = {
+          chat_id: TELEGRAM_CONFIG.chatId,
+          photo: paymentData.imageUrl,
+          caption: message,
+          parse_mode: 'Markdown'
+        };
+        
+        console.log('Sending Telegram photo message...');
+        
+        const response = await fetch(photoUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload)
+        });
+        
+        const data = await response.json();
+        console.log('Telegram API response:', data);
+        
+        if (!data.ok) {
+          throw new Error('Failed to send Telegram notification: ' + (data.description || 'Unknown error'));
+        }
+        
+        console.log('Telegram notification sent successfully!');
+        return true;
+        
+      } catch (error) {
+        console.error('Error sending Telegram notification with photo:', error);
+        
+        try {
+          console.log('Attempting fallback text-only Telegram message...');
+          const messageUrl = 'https://api.telegram.org/bot' + TELEGRAM_CONFIG.botToken + '/sendMessage';
+          
+          const response = await fetch(messageUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              chat_id: TELEGRAM_CONFIG.chatId,
+              text: message + '\n\n⚠️ *Tautan bukti pembayaran tidak dapat dikirim sebagai foto*',
+              parse_mode: 'Markdown',
+              disable_web_page_preview: false
+            })
+          });
+          
+          const data = await response.json();
+          console.log('Telegram fallback response:', data);
+          
+          if (!data.ok) throw new Error('Fallback message failed: ' + (data.description || 'Unknown error'));
+          
+          return true;
+        } catch (fallbackError) {
+          console.error('Fallback notification also failed:', fallbackError);
+          return false;
+        }
+      }
+    }
+
+    // Function to display upload status messages
+    function showUploadStatus(message, type) {
+      const statusElement = document.getElementById('uploadStatus');
+      if (!statusElement) {
+        console.error('Error: Upload status element not found');
+        return;
+      }
+      
+      statusElement.innerHTML = message;
+      statusElement.className = 'upload-status ' + type;
+      statusElement.style.display = 'block';
+      
+      setTimeout(() => {
+        statusElement.style.display = 'none';
+      }, 5000);
+    }
+
+    // Improved function to handle file selection
+    function handleFileSelect(event) {
+      const files = event.target.files;
+      if (files && files.length > 0) {
+        handleFiles(files);
+      }
+    }
+
+    // Improved function to handle files
+    function handleFiles(files) {
+      const file = files[0];
+      
+      if (!file) {
+        showUploadStatus('Error: Tidak ada file yang dipilih', 'error');
+        return;
+      }
+      
+      if (!file.type.match('image.*')) {
+        showUploadStatus('Hanya file gambar yang diperbolehkan (.jpg, .png, .jpeg)', 'error');
+        return;
+      }
+      
+      if (file.size > 5 * 1024 * 1024) {
+        showUploadStatus('Ukuran file terlalu besar! Maksimal 5MB', 'error');
+        return;
+      }
+      
+      displayPreview(file);
+    }
+
+    // Function to display image preview
+    function displayPreview(file) {
+      const reader = new FileReader();
+      
+      reader.onload = function(e) {
+        const previewImage = document.getElementById('previewImage');
+        const previewArea = document.getElementById('previewArea');
+        const uploadArea = document.getElementById('uploadArea');
+        
+        if (previewImage) previewImage.src = e.target.result;
+        if (previewArea) previewArea.style.display = 'block';
+        if (uploadArea) uploadArea.style.display = 'none';
+      }
+      
+      reader.readAsDataURL(file);
+    }
+
+    // Function to remove image preview
+    function removePreview() {
+      const previewArea = document.getElementById('previewArea');
+      const uploadArea = document.getElementById('uploadArea');
+      const proofUpload = document.getElementById('proofUpload');
+      
+      if (previewArea) previewArea.style.display = 'none';
+      if (uploadArea) uploadArea.style.display = 'block';
+      if (proofUpload) proofUpload.value = '';
+    }
+
+    // Function to handle upload area highlight
+    function highlight() {
+      const uploadArea = document.getElementById('uploadArea');
+      if (uploadArea) {
+        uploadArea.style.borderColor = '#6d28d9';
+        uploadArea.style.backgroundColor = 'rgba(124, 58, 237, 0.15)';
+      }
+    }
+
+    // Function to handle upload area unhighlight
+    function unhighlight() {
+      const uploadArea = document.getElementById('uploadArea');
+      if (uploadArea) {
+        uploadArea.style.borderColor = '#7c3aed';
+        uploadArea.style.backgroundColor = 'rgba(124, 58, 237, 0.05)';
+      }
+    }
+
+    // Function to prevent default drag behaviors
+    function preventDefaults(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    // Function to handle dropped files
+    function handleDrop(e) {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      
+      if (files.length > 0) {
+        handleFiles(files);
+      }
+    }
+
+    //===== ( Funcation Cancel ) ======//
+    function cancelPayment() {
+      console.log("Pembayaran dibatalkan");
+
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("info").style.display = "none";
+      document.getElementById("status").style.display = "none";
+
+      document.getElementById("cancelButton").style.display = "none";
+      document.getElementById("startButton").style.display = "block";
+
+      currentQrUrl = null;
+      selectedProduct = null;
+      selectedPrice = null;
+      
+      paymentSession.active = false;
+      sessionStorage.removeItem('paymentSession');
+      
+      history.pushState({}, '', window.location.pathname);
+    }
+
+    // Add this function to check and restore session on page load
+    function checkPaymentSession() {
+      const sessionData = sessionStorage.getItem('paymentSession');
+      
+      if (sessionData) {
+        try {
+          paymentSession = JSON.parse(sessionData);
+          
+          if (paymentSession.active) {
+            const currentTime = Date.now();
+            const elapsedTime = currentTime - paymentSession.startTime;
+            
+            if (elapsedTime > 600000) {
+              sessionStorage.removeItem('paymentSession');
+              return;
+            }
+            
+            debugLog("Restoring payment session: " + JSON.stringify(paymentSession));
+            
+            selectedProduct = paymentSession.product;
+            selectedPrice = paymentSession.price;
+            
+            document.getElementById("welcomeScreen").style.display = "none";
+            document.getElementById("productSection").style.display = "none";
+            document.getElementById("paymentForm").style.display = "block";
+            document.getElementById("successMessage").style.display = "none";
+            
+            document.getElementById("email").value = paymentSession.email;
+            document.getElementById("info").style.display = "block";
+            document.getElementById("status").style.display = "block";
+            document.getElementById("idPembayaran").innerText = paymentSession.idPembayaran;
+            document.getElementById("trxId").innerText = paymentSession.transactionId;
+            document.getElementById("total").innerText = paymentSession.amount;
+            
+            const timeElapsed = Math.floor(elapsedTime / 1000);
+            const timeRemaining = Math.max(0, 600 - timeElapsed);
+            const minutesRemaining = Math.floor(timeRemaining / 60);
+            const secondsRemaining = timeRemaining % 60;
+            document.getElementById("expired").innerText = `${minutesRemaining} Menit ${secondsRemaining} Detik tersisa`;
+            
+            document.getElementById("qrImageUrl").innerText = paymentSession.qrImageUrl;
+            document.getElementById("qrImage").src = paymentSession.qrImageUrl;
+            currentQrUrl = paymentSession.qrImageUrl;
+            
+            document.getElementById("startButton").style.display = "none";
+            document.getElementById("cancelButton").style.display = "block";
+            
+            history.replaceState({paymentId: paymentSession.idPembayaran}, '', `?payment=${paymentSession.idPembayaran}`);
+            
+            startTime = paymentSession.startTime;
+            startPolling(paymentSession.amount, paymentSession.transactionId, paymentSession.email);
+          }
+        } catch (error) {
+          debugLog("Error restoring payment session: " + error);
+          sessionStorage.removeItem('paymentSession');
+        }
+      }
+    }
+
+    function saveSuccessDataToSession(username, password, panelUrl) {
+      const successData = {
+        accountUsername: username,
+        accountPassword: password,
+        panelUrl: panelUrl,
+        showSuccessMessage: true
+      };
+      
+      sessionStorage.setItem('successData', JSON.stringify(successData));
+      console.log("Success data saved to session storage");
+    }
+
+    // Function to check if success data exists in session and restore it
+    function checkSuccessSession() {
+      const successData = sessionStorage.getItem('successData');
+      
+      if (successData) {
+        try {
+          const data = JSON.parse(successData);
+  
+          if (data.showSuccessMessage) {
+            console.log("Restoring success data from session");
+            
+            document.getElementById("welcomeScreen").style.display = "none";
+            document.getElementById("productSection").style.display = "none";
+            document.getElementById("paymentForm").style.display = "none";
+            
+            document.getElementById("successMessage").style.display = "block";
+            
+            document.getElementById("accountUsername").innerText = data.accountUsername;
+            document.getElementById("accountPassword").innerText = data.accountPassword;
+            document.getElementById("panelUrl").innerText = data.panelUrl;
+          }
+        } catch (error) {
+          console.error("Error restoring success session:", error);
+          sessionStorage.removeItem('successData');
+        }
+      }
+    }
+
+    // Initialize event listeners when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('DOM fully loaded, initializing upload functionality...');
+      
+      const proofUpload = document.getElementById('proofUpload');
+      if (proofUpload) {
+        proofUpload.addEventListener('change', handleFileSelect);
+        console.log('File input listener initialized');
+      }
+      
+      const submitProofBtn = document.getElementById('submitProofBtn');
+      if (submitProofBtn) {
+        submitProofBtn.addEventListener('click', submitPaymentProof);
+        console.log('Submit button listener initialized');
+      }
+      
+      const uploadArea = document.getElementById('uploadArea');
+      if (uploadArea) {
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+          uploadArea.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+          uploadArea.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+          uploadArea.addEventListener(eventName, unhighlight, false);
+        });
+        
+        uploadArea.addEventListener('drop', handleDrop, false);
+        
+        uploadArea.addEventListener('click', function() {
+          document.getElementById('proofUpload').click();
+        });
+        
+        console.log('Drag and drop listeners initialized');
+      }
+      
+      console.log('All upload functionality initialized successfully');
+      checkPaymentSession();
+      checkSuccessSession();
+    });
+  </script>
+</body>
+</html>
